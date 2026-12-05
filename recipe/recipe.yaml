@@ -29,12 +29,12 @@ requirements:
 
 tests:
   - python:
-      imports:
-        - pymap3d
-      pip_check: false
       python_version:
         - ${{ python_min }}.*
         - "*"
+      imports:
+        - pymap3d
+      pip_check: false
   - requirements:
       run:
         - python ${{ python_min }}.*
@@ -43,7 +43,6 @@ about:
   license: BSD-2-Clause
   license_file: LICENSE
   summary: Pure Python 3-D geographic coordinate conversions and geodesy
-  # The remaining entries in this section are optional, but recommended.
   description: |
     Pure Python (no prerequistes beyond Python itself) 3-D geographic
     coordinate conversions and geodesy.
