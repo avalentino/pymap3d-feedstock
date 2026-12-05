@@ -33,11 +33,15 @@ tests:
         - ${{ python_min }}.*
         - "*"
       imports:
-        - pymap3d
-      pip_check: false
+        - ${{ name }}
+      pip_check: true
   - requirements:
       run:
         - python ${{ python_min }}.*
+        - numpy
+        - pytest <9.2.0
+    script:
+      - python -m pytest --pyargs ${{ name }}
 
 about:
   license: BSD-2-Clause

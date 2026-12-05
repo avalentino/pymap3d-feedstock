@@ -29,7 +29,6 @@ PyMap3D  provides conversion routines for the following coordinate systems:
 * NED: North East Down
 * radec: right ascension, declination
 
-
 Current build status
 ====================
 
