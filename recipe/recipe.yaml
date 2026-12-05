@@ -1,42 +1,48 @@
-{% set name = "pymap3d" %}
-{% set version = "3.2.0" %}
+schema_version: 1
+
+context:
+  name: pymap3d
+  version: "3.2.0"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: ${{ name|lower }}
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
   sha256: 355e87c559ac681cba34a7fef5bcec3ad791f95336a0fdaf15e0335f48a309a2
 
 build:
+  number: 2
   noarch: python
-  number: 1
-  script: {{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - setuptools
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - python-dateutil
     - numpy
 
-test:
-  requires:
-    - python {{ python_min }}
-  imports:
-    - pymap3d
+tests:
+  - python:
+      imports:
+        - pymap3d
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
 
 about:
-  home: https://github.com/geospace-code/pymap3d
   license: BSD-2-Clause
-  license_family: BSD
   license_file: LICENSE
   summary: Pure Python 3-D geographic coordinate conversions and geodesy
-
   # The remaining entries in this section are optional, but recommended.
   description: |
     Pure Python (no prerequistes beyond Python itself) 3-D geographic
@@ -54,8 +60,9 @@ about:
     * ENU: East North Up
     * NED: North East Down
     * radec: right ascension, declination
-  doc_url: https://geospace-code.github.io/pymap3d/
-  dev_url: https://github.com/geospace-code/pymap3d
+  homepage: https://github.com/geospace-code/pymap3d
+  repository: https://github.com/geospace-code/pymap3d
+  documentation: https://geospace-code.github.io/pymap3d/
 
 extra:
   recipe-maintainers:
